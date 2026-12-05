@@ -363,6 +363,9 @@ services:
       start_period: 5s
 
   # 5. Autonomous AI Engine & Copilot Benchmarking (Rig-core)
+  # First cold `--build` of ferrous-agent can take 10–20+ min (rig-core/arrow/parquet
+  # release). That is expected — compose returns only after the image finishes.
+  # Rebuilds after Dockerfile cache mounts land should reuse cargo registry/target.
   ferrous-agent:
     build:
       context: ../ferrous-agent
